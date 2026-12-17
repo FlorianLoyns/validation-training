@@ -5,11 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#0d7377" />
 
-  <link rel="canonical" href="https://florianloyns.github.io/validation-training/">
+  <link rel="canonical" href="https://florianloyns.com/validation-training/">
   <meta name="description" content="Validation im Pflegealltag. Kurze Szenarien, einfache Formulierungen, Handlungsanweisungen, sofortige Auswertung – lokal im Browser.">
   <meta property="og:title" content="Validation-Training (Pflegeausbildung)">
   <meta property="og:description" content="Üben, wie man bei Menschen mit Demenz sicher reagiert – 12 Szenarien mit sofortiger Rückmeldung.">
-  <meta property="og:url" content="https://florianloyns.github.io/validation-training/">
+  <meta property="og:url" content="https://florianloyns.com/validation-training/">
+  <meta property="og:image" content="https://florianloyns.com/validation-training/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="robots" content="index,follow">
 
   <title>Validation-Training – sicher reagieren im Pflegealltag</title>
@@ -32,678 +35,456 @@
     font-weight: 100 900; font-style: normal; font-display: swap;
   }
 
-    :root{
-      --bg:#ffffff; --fg:#000000; --muted:#f7f7f7;
-      --accent:#0d7377; --accent-hover:#0a5c5f;
-      --warn:#ffefef; --border:#000000;
-      --ok:#eaffea; --okb:#6bb36b;
-      --meh:#fff7e6; --mehb:#d39b2e;
-      --bad:#ffefef; --badb:#d46a6a;
-      --card:#ffffff; --border-soft:#dddddd; --tag-bg:#fafafa;
-      --secondary-bg:#e0e0e0; --secondary-fg:#000000;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg:#111827; --fg:#e5e7eb; --muted:#1f2937; --border:#374151;
-        --warn:#3a1c1c; --ok:#0d2e1a; --okb:#4a9e5c;
-        --meh:#2a2310; --mehb:#b8892a; --bad:#3a1c1c; --badb:#c05c5c;
-        --card:#1f2937; --border-soft:#374151; --tag-bg:#1f2937;
-        --secondary-bg:#374151; --secondary-fg:#e5e7eb;
-      }
-    }
-    html.dark {
-      --bg:#111827; --fg:#e5e7eb; --muted:#1f2937; --border:#374151;
-      --warn:#3a1c1c; --ok:#0d2e1a; --okb:#4a9e5c;
-      --meh:#2a2310; --mehb:#b8892a; --bad:#3a1c1c; --badb:#c05c5c;
-      --card:#1f2937; --border-soft:#374151; --tag-bg:#1f2937;
-      --secondary-bg:#374151; --secondary-fg:#e5e7eb;
-    }
-    html.light {
-      --bg:#ffffff; --fg:#000000; --muted:#f7f7f7; --border:#000000;
-      --warn:#ffefef; --ok:#eaffea; --okb:#6bb36b;
-      --meh:#fff7e6; --mehb:#d39b2e; --bad:#ffefef; --badb:#d46a6a;
-      --card:#ffffff; --border-soft:#dddddd; --tag-bg:#fafafa;
-      --secondary-bg:#e0e0e0; --secondary-fg:#000000;
-    }
-    .icon-btn {
-      position:fixed; top:16px; right:16px; z-index:999;
-      width:38px !important; height:38px !important; padding:0 !important;
-      border-radius:10px; background:var(--muted) !important;
-      border:1px solid rgba(128,128,128,.4) !important;
-      display:grid; place-items:center; color:var(--fg) !important;
-      cursor:pointer; transition:opacity .15s;
-    }
-    .icon-btn:hover { opacity:.75; background:var(--muted) !important; }
-    body{
-      font-family:"Inter", -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-      background:var(--bg); color:var(--fg);
-      padding:20px; max-width:900px; margin:0 auto; line-height:1.55;
-      padding-top: max(20px, env(safe-area-inset-top));
-      padding-bottom: max(20px, env(safe-area-inset-bottom));
-      padding-left: max(20px, env(safe-area-inset-left));
-      padding-right: max(20px, env(safe-area-inset-right));
-      position: relative;
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
-      accent-color: var(--accent);
-    }
-    h1{ margin:0 0 8px 0; }
-    /* Platz für den feststehenden Farbschema-Knopf */
-    @media (max-width: 760px) { h1{ padding-right: 52px; } }
-    .muted{ opacity:.85; }
-    .small{ font-size:14px; }
-    .progress{ margin:16px 0 8px; font-size:14px; opacity:.85; }
-    .card{
-      border:1px solid var(--border); border-radius:10px; padding:16px; background:var(--muted);
-    }
-    .situation{ font-weight:700; margin:0 0 12px 0; outline:none; }
+:root {
+  --teal: #0d7377;
+  --teal-dark: #0a5c5f;
+  --teal-ink: #0a5c5f;
+  --teal-soft: #d6ecec;
+  --teal-light: #e6f3f3;
+  --bg: #f6f8f7;
+  --bg2: #eaf2f1;
+  --card: #ffffff;
+  --ink: #0b1818;
+  --body: #2d3d3d;
+  --muted: #5f6f6f;
+  --border: #e4eae9;
+  --ok: #4f7f1a;
+  --ok-soft: #eaf3de;
+  --ok-ink: #2d6a0a;
+  --warn: #b45309;
+  --warn-soft: #fef3c7;
+  --warn-ink: #92400e;
+  --err: #c81e1e;
+  --err-soft: #fee2e2;
+  --err-ink: #991b1b;
+  --shadow-card: 0 1px 0 rgba(0,0,0,.02), 0 12px 28px rgba(13,24,24,.08);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.08);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  html:not(.light) {
+    --teal-ink: #6fd0ca;
+    --bg: #0a1414; --bg2: #0f1c1c; --card: #14252a;
+    --ink: #eef2f1; --body: #b8c2c1; --muted: #8a9998;
+    --border: #1f3030; --teal-light: #1a3033; --teal-soft: #1e3d3f;
+    --ok: #7cc243; --ok-soft: #13301c; --ok-ink: #a6dc7c;
+    --warn: #f59e0b; --warn-soft: #3a2812; --warn-ink: #fcd38a;
+    --err: #f87171; --err-soft: #3a1515; --err-ink: #fca5a5;
+    --shadow-card: 0 1px 0 rgba(0,0,0,.4), 0 12px 28px rgba(0,0,0,.35);
+    --shadow-sm: 0 1px 3px rgba(0,0,0,.4);
+    color-scheme: dark;
+  }
+}
+html.dark {
+  --teal-ink: #6fd0ca;
+  --bg: #0a1414; --bg2: #0f1c1c; --card: #14252a;
+  --ink: #eef2f1; --body: #b8c2c1; --muted: #8a9998;
+  --border: #1f3030; --teal-light: #1a3033; --teal-soft: #1e3d3f;
+  --ok: #7cc243; --ok-soft: #13301c; --ok-ink: #a6dc7c;
+  --warn: #f59e0b; --warn-soft: #3a2812; --warn-ink: #fcd38a;
+  --err: #f87171; --err-soft: #3a1515; --err-ink: #fca5a5;
+  --shadow-card: 0 1px 0 rgba(0,0,0,.4), 0 12px 28px rgba(0,0,0,.35);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.4);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--body);
+  font-size: 16px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+}
+button { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+h1, h2, h3 { color: var(--ink); }
+.app {
+  max-width: 720px; margin: 0 auto;
+  min-height: 100vh; min-height: 100dvh;
+  padding: env(safe-area-inset-top) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+  display: flex; flex-direction: column; gap: 14px;
+}
+.ic { width: 18px; height: 18px; flex-shrink: 0; display: block; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: -1px; padding: 0; border: 0; }
+:focus-visible { outline: 3px solid var(--teal-ink); outline-offset: 2px; }
 
-    .option{
-      background:var(--card); border:1px solid var(--border-soft); border-radius:10px;
-      padding:12px; margin:8px 0; cursor:pointer; display:flex; gap:10px; align-items:flex-start;
-      transition:border-color .2s ease, box-shadow .2s ease;
-    }
-    .option:hover{ border-color:var(--accent); box-shadow:0 1px 0 rgba(0,0,0,.04); }
-    .option input{ margin-top:3px; }
+/* Kopf */
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; padding: 14px 0 2px;
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand .logo { width: 42px; height: 42px; flex-shrink: 0; border-radius: 10px; filter: drop-shadow(0 3px 6px rgba(13,115,119,.22)); }
+.brand-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.brand-name { margin: 0; font-size: 18px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; line-height: 1.15; }
+.brand-sub { margin: 0; font-size: 12px; line-height: 1.3; letter-spacing: -.005em; color: var(--muted); font-weight: 500; }
+.icon-btn {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: var(--card); border: 1px solid var(--border);
+  display: grid; place-items: center;
+  color: var(--body); cursor: pointer; flex-shrink: 0; padding: 0;
+}
+.icon-btn:hover { background: var(--teal-light); }
+.icon-btn:active { background: var(--teal-soft); }
 
-    .controls{ display:flex; gap:12px; margin-top:16px; flex-wrap:wrap; }
-    button{
-      padding:12px 16px; font-size:16px; cursor:pointer; border:none; border-radius:8px;
-      background:var(--accent); color:#fff; transition:background .2s ease;
-    }
-    button:hover{ background:var(--accent-hover); }
-    button.secondary{ background:var(--secondary-bg); color:var(--secondary-fg); }
+/* Karten */
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 18px 16px;
+  box-shadow: var(--shadow-card);
+}
+.card h2 { margin: 0 0 12px; font-size: 18px; font-weight: 800; letter-spacing: -.01em; line-height: 1.3; }
+.lead { margin: 0; font-size: 16px; line-height: 1.55; color: var(--body); }
+.lead + .lead { margin-top: 10px; }
+.lead strong { color: var(--ink); font-weight: 700; }
 
-    .unbeantwortet{ background-color:var(--warn); border:1px solid #f59a9a; }
+/* Start: drei Schritte */
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.steps li { display: flex; gap: 12px; align-items: flex-start; }
+.step-num {
+  flex: 0 0 32px; height: 32px; border-radius: 9px;
+  background: var(--teal); color: #fff; font-weight: 800; font-size: 15px;
+  display: grid; place-items: center;
+}
+.step-text { padding-top: 4px; line-height: 1.5; }
+.step-text strong { color: var(--ink); font-weight: 700; }
+.dodont { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+@media (max-width: 520px) { .dodont { grid-template-columns: 1fr; } }
+.dd-box { border-radius: 12px; padding: 12px 14px; border: 1px solid var(--border); }
+.dd-box.yes { background: var(--ok-soft); border-color: color-mix(in srgb, var(--ok) 30%, transparent); }
+.dd-box.no  { background: var(--err-soft); border-color: color-mix(in srgb, var(--err) 30%, transparent); }
+.dd-box h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+.dd-box.yes h3 .ic { color: var(--ok); }
+.dd-box.no h3 .ic { color: var(--err); }
+.dd-box ul { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.5; }
+.dd-box li + li { margin-top: 3px; }
 
-    .explain{
-      display:none;
-      margin-top:12px;
-      border-radius:10px;
-      border:1px solid var(--border-soft);
-      padding:12px;
-      background:var(--card);
-    }
-    .explain h3{ margin:0 0 6px 0; font-size:16px; }
-    .explain .tag{
-      display:inline-block; font-size:12px; padding:4px 8px; border-radius:999px; margin-bottom:8px;
-      border:1px solid var(--border-soft); background:var(--tag-bg);
-    }
-    .tag.ok{ background:var(--ok); border-color:var(--okb); }
-    .tag.meh{ background:var(--meh); border-color:var(--mehb); }
-    .tag.bad{ background:var(--bad); border-color:var(--badb); }
+.start-actions { display: flex; flex-direction: column; gap: 10px; }
+.start-btn {
+  width: 100%; min-height: 60px; padding: 10px 16px;
+  border-radius: 14px; border: 1px solid transparent; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  font-size: 16px; font-weight: 700; letter-spacing: -.01em; line-height: 1.25;
+  transition: background .15s, transform .1s;
+}
+.start-btn small { font-size: 13px; font-weight: 500; opacity: .9; }
+.start-btn.primary { background: var(--teal); color: #fff; }
+.start-btn.primary:hover { background: var(--teal-dark); }
+.start-btn.secondary { background: var(--card); color: var(--ink); border-color: var(--border); box-shadow: var(--shadow-sm); }
+.start-btn.secondary:hover { background: var(--teal-light); }
+.start-btn:active { transform: scale(.985); }
 
-    .ergebnis{
-      display:none; margin-top:24px; padding:16px; border:1px solid var(--border); border-radius:10px; background:var(--card);
-    }
+/* Aufklappbare Bereiche */
+.fold { background: var(--card); border: 1px solid var(--border); border-radius: 14px; }
+.fold > summary {
+  list-style: none; cursor: pointer; min-height: 48px; padding: 12px 16px;
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 700; color: var(--ink); font-size: 15px;
+  border-radius: 14px;
+}
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary .chev { margin-left: auto; color: var(--muted); transition: transform .2s; }
+.fold[open] > summary .chev { transform: rotate(180deg); }
+.fold-body { padding: 0 16px 14px; font-size: 14.5px; line-height: 1.55; }
+.fold-body ul { margin: 0; padding-left: 20px; }
+.fold-body li + li { margin-top: 4px; }
+.fold-note { margin: 10px 0 0; color: var(--muted); }
 
-    details{ margin-top:12px; }
-    summary{ cursor:pointer; font-weight:700; }
+/* Frage-Ansicht */
+.quiz-card { display: flex; flex-direction: column; gap: 14px; }
+.quiz-meta { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+.quiz-meta strong { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.quiz-meta .mode-name { margin-left: auto; }
+#q-quote:focus, #end-card:focus { outline: none; }
+.bar { height: 6px; background: var(--bg2); border-radius: 3px; overflow: hidden; margin-top: -6px; }
+.bar-fill { height: 100%; width: 0; background: var(--teal); border-radius: 3px; transition: width .3s ease; }
+.quote {
+  margin: 0; background: var(--teal-light);
+  border: 1px solid color-mix(in srgb, var(--teal) 22%, transparent);
+  border-radius: 14px; padding: 14px 16px;
+}
+.quote-who { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--teal-ink); }
+.quote-text { margin: 0; font-size: 18px; line-height: 1.45; font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
+.ask { margin: 0; font-size: 16px; font-weight: 800; color: var(--ink); }
 
-    .review-item{
-      border:1px solid var(--border-soft); border-radius:10px; padding:12px; margin:10px 0; background:var(--tag-bg);
-    }
-    .review-item .qtitle{ font-weight:800; margin-bottom:6px; }
+.options { display: flex; flex-direction: column; gap: 8px; border: 0; margin: 0; padding: 0; min-width: 0; }
+.opt {
+  position: relative; display: flex; align-items: center; gap: 12px;
+  min-height: 56px; padding: 12px 12px 12px 14px;
+  background: var(--bg2); border: 1.5px solid transparent; border-radius: 12px;
+  cursor: pointer; color: var(--ink);
+  transition: background .15s, border-color .15s, opacity .15s;
+  -webkit-user-select: none; user-select: none;
+}
+.opt:hover { border-color: color-mix(in srgb, var(--teal) 45%, transparent); }
+.opt:active { transform: scale(.99); }
+.opt input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.opt-dot {
+  flex: 0 0 22px; height: 22px; border-radius: 50%;
+  border: 2px solid var(--muted); background: var(--card);
+  display: grid; place-items: center;
+}
+.opt-text { flex: 1; min-width: 0; font-size: 16px; line-height: 1.45; overflow-wrap: anywhere; }
+.opt-mark { flex: 0 0 24px; height: 24px; display: grid; place-items: center; }
+.opt-mark .ic { width: 20px; height: 20px; }
+.opt:has(input:focus-visible) { outline: 3px solid var(--teal-ink); outline-offset: 2px; }
+.opt input:focus-visible + .opt-dot { box-shadow: 0 0 0 3px var(--teal-ink); }
+.opt.is-selected { background: var(--teal-light); border-color: var(--teal); }
+.opt.is-selected .opt-dot { border-color: var(--teal); }
+.opt.is-selected .opt-dot::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--teal); }
+html.dark .opt.is-selected .opt-dot::after { background: var(--teal-ink); }
+@media (prefers-color-scheme: dark) { html:not(.light) .opt.is-selected .opt-dot::after { background: var(--teal-ink); } }
+/* nach dem Prüfen */
+.options.checked .opt { cursor: default; transform: none; }
+.options.checked .opt:hover { border-color: transparent; }
+.opt.is-ok   { background: var(--ok-soft);   border-color: color-mix(in srgb, var(--ok) 55%, transparent) !important; }
+.opt.is-meh  { background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 55%, transparent) !important; }
+.opt.is-bad  { background: var(--err-soft);  border-color: color-mix(in srgb, var(--err) 55%, transparent) !important; }
+.opt.is-best { background: var(--card); border: 1.5px dashed color-mix(in srgb, var(--ok) 70%, transparent) !important; }
+.opt.is-ok .opt-mark, .opt.is-best .opt-mark { color: var(--ok); }
+.opt.is-meh .opt-mark { color: var(--warn); }
+.opt.is-bad .opt-mark { color: var(--err); }
+.opt.is-ok .opt-dot { border-color: var(--ok); }
+.opt.is-meh .opt-dot { border-color: var(--warn); }
+.opt.is-bad .opt-dot { border-color: var(--err); }
+.opt.is-ok .opt-dot::after { background: var(--ok) !important; }
+.opt.is-meh .opt-dot::after { background: var(--warn) !important; }
+.opt.is-bad .opt-dot::after { background: var(--err) !important; }
+.opt.is-dim { opacity: .55; }
 
-    footer{
-      margin-top:40px; padding-top:12px;
-      font-size:13px; opacity:.6; text-align:center;
-    }
-    footer a{ color:inherit; text-decoration:none; transition: opacity .15s; }
-    footer a:hover{ opacity: .65; }
+/* Rückmeldung */
+.feedback { display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 12px; }
+.fb-part { border-radius: 14px; padding: 13px 14px; border: 1px solid var(--border); background: var(--card); animation: fadeInUp .3s ease both; }
+.fb-part h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; letter-spacing: -.01em; line-height: 1.3; display: flex; align-items: center; gap: 8px; }
+.fb-part p { margin: 0; font-size: 15.5px; line-height: 1.55; }
+.fb-part p + p, .fb-part p + h4 { margin-top: 10px; }
+.fb-part h4 { margin: 12px 0 4px; font-size: 14px; font-weight: 800; color: var(--ink); }
+.fb-rate.ok  { background: var(--ok-soft);   border-color: color-mix(in srgb, var(--ok) 35%, transparent); }
+.fb-rate.meh { background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 35%, transparent); }
+.fb-rate.bad { background: var(--err-soft);  border-color: color-mix(in srgb, var(--err) 35%, transparent); }
+.fb-rate.ok h3 .ic { color: var(--ok); }
+.fb-rate.meh h3 .ic { color: var(--warn); }
+.fb-rate.bad h3 .ic { color: var(--err); }
+.fb-better { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--border); }
+.fb-better strong { display: block; font-size: 13.5px; color: var(--ink); margin-bottom: 2px; }
+.fb-better span { color: var(--ink); font-weight: 600; }
+.fb-merke { background: var(--teal-light); border-color: color-mix(in srgb, var(--teal) 25%, transparent); }
+.fb-merke h3 .ic { color: var(--teal-ink); }
+.fb-merke p { color: var(--ink); font-weight: 700; }
+.fb-tun h3 .ic { color: var(--teal-ink); }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-    @media (max-width:600px){
-      body{
-        padding:12px;
-        padding-top: max(12px, env(safe-area-inset-top));
-        padding-bottom: max(12px, env(safe-area-inset-bottom));
-        padding-left: max(12px, env(safe-area-inset-left));
-        padding-right: max(12px, env(safe-area-inset-right));
-      }
-      button{ width:100%; }
-      .controls{ gap:8px; }
-    }
+/* Aktionsleiste unten */
+.actionbar {
+  position: sticky; bottom: 0; z-index: 5;
+  margin: 0 -16px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border);
+  display: flex; gap: 8px;
+}
+.btn {
+  min-height: 52px; padding: 12px 16px; border-radius: 14px; border: 0;
+  font-size: 16px; font-weight: 700; letter-spacing: -.01em; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  transition: background .15s, opacity .15s, transform .1s;
+}
+.btn:active { transform: scale(.985); }
+.btn.primary { flex: 1; background: var(--teal); color: #fff; }
+.btn.primary:hover { background: var(--teal-dark); }
+.btn.primary:disabled { background: var(--bg2); color: var(--muted); cursor: not-allowed; transform: none; border: 1px solid var(--border); }
+.btn.secondary { background: var(--card); color: var(--ink); border: 1px solid var(--border); }
+.btn.secondary:hover { background: var(--teal-light); }
+.btn-back { flex: 0 0 auto; padding: 12px 14px; }
+.btn .ic { width: 18px; height: 18px; }
+
+/* Ergebnis */
+.end-card { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 22px 18px 20px; }
+.end-kicker { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.end-score { font-size: 44px; font-weight: 800; letter-spacing: -.03em; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.end-score small { font-size: 22px; color: var(--muted); font-weight: 700; }
+.end-score-label { font-size: 14px; color: var(--muted); margin-top: -4px; }
+.end-head { margin: 6px 0 0; font-size: 19px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; }
+.end-text { margin: 0; max-width: 460px; font-size: 15.5px; line-height: 1.55; }
+.dist { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; margin-top: 6px; }
+.dist-item { border-radius: 12px; padding: 10px 6px; border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.dist-item .ic { width: 18px; height: 18px; }
+.dist-item b { font-size: 22px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.dist-item span { font-size: 13px; line-height: 1.3; color: var(--body); }
+.dist-item.ok  { background: var(--ok-soft);   border-color: color-mix(in srgb, var(--ok) 30%, transparent); }
+.dist-item.meh { background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 30%, transparent); }
+.dist-item.bad { background: var(--err-soft);  border-color: color-mix(in srgb, var(--err) 30%, transparent); }
+.dist-item.ok .ic { color: var(--ok); } .dist-item.meh .ic { color: var(--warn); } .dist-item.bad .ic { color: var(--err); }
+.end-actions { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-top: 6px; }
+.end-actions .btn { width: 100%; }
+
+.review-title { margin: 6px 0 0; font-size: 16px; font-weight: 800; color: var(--ink); }
+.review { display: flex; flex-direction: column; gap: 8px; }
+.review .fold > summary { font-weight: 600; font-size: 15px; align-items: flex-start; padding: 12px 14px; }
+.rv-num {
+  flex: 0 0 26px; height: 26px; border-radius: 8px; background: var(--bg2); color: var(--ink);
+  display: grid; place-items: center; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums;
+}
+.rv-sum { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding-top: 2px; line-height: 1.35; }
+.review .fold > summary .chev { margin-top: 3px; }
+.tag {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12.5px; font-weight: 700; line-height: 1.3;
+  padding: 3px 8px; border-radius: 8px; border: 1px solid var(--border);
+}
+.tag .ic { width: 14px; height: 14px; }
+.tag.ok  { background: var(--ok-soft);   color: var(--ok-ink);   border-color: color-mix(in srgb, var(--ok) 35%, transparent); }
+.tag.meh { background: var(--warn-soft); color: var(--warn-ink); border-color: color-mix(in srgb, var(--warn) 35%, transparent); }
+.tag.bad { background: var(--err-soft);  color: var(--err-ink);  border-color: color-mix(in srgb, var(--err) 35%, transparent); }
+.rv-body { display: flex; flex-direction: column; gap: 10px; }
+.rv-block h4 { margin: 0 0 3px; font-size: 13px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.rv-block p { margin: 0; color: var(--ink); }
+.rv-block .tag { margin-top: 5px; }
+
+/* Fußzeile */
+.footer {
+  text-align: center; font-size: 13px; color: var(--muted);
+  padding: 14px 4px calc(16px + env(safe-area-inset-bottom)); line-height: 1.6; margin-top: auto;
+}
+.footer a { color: var(--muted); text-decoration: none; display: inline-block; padding: 12px 8px; min-height: 44px; }
+.footer a:hover { text-decoration: underline; }
+
+@media (max-width: 360px) {
+  .app { gap: 12px; }
+  .card { padding: 16px 14px; }
+  .quote-text { font-size: 17px; }
+  .opt { padding: 11px 10px 11px 12px; gap: 10px; }
+  .opt-text { font-size: 15.5px; }
+  .dist-item span { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
   </style>
 </head>
 <body>
-<button class="icon-btn" id="theme-btn" aria-label="Farbschema umschalten">
-  <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-  <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-</button>
-<h1>Selbsttest: Validation im Pflegealltag</h1>
-<p class="muted small">
-  Wähle die Antwort, die am besten passt. Danach siehst du eine kurze Erklärung.
-  <br>Das Training orientiert sich an der <strong>Validation nach Naomi Feil</strong> und der
-  im deutschen Pflegealltag verbreiteten <strong>Integrativen Validation nach Nicole Richard (IVA)</strong>.
-</p>
+<div class="app">
 
-<div class="progress" id="progress">Frage 1 von 12</div>
+  <!-- Symbole im Stil von Lucide (https://lucide.dev), ISC-Lizenz, © Lucide Contributors -->
+  <header class="topbar">
+    <div class="brand">
+      <img class="logo" src="icon.svg" alt="" width="42" height="42">
+      <div class="brand-text">
+        <h1 class="brand-name">Validation-Training</h1>
+        <p class="brand-sub">Sicher reagieren bei Menschen mit Demenz</p>
+      </div>
+    </div>
+    <button class="icon-btn" id="theme-btn" type="button" aria-label="Farbschema umschalten">
+      <svg id="theme-icon-sun" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg id="theme-icon-moon" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </header>
 
-<div class="card" id="frageCard">
-  <div class="situation" id="situationText" tabindex="-1"></div>
-  <form id="formAntworten" role="radiogroup" aria-labelledby="situationText"></form>
+  <!-- Start -->
+  <section id="view-start" aria-labelledby="start-title">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card">
+        <h2 id="start-title">Worum geht es?</h2>
+        <p class="lead">Menschen mit Demenz erleben oft eine andere Wirklichkeit als du. Validation heißt: Du nimmst ihre Gefühle ernst, statt zu korrigieren.</p>
+        <p class="lead">Hier übst du kurze Sätze für typische Situationen im Pflegealltag. Das Training orientiert sich an der <strong>Validation nach Naomi Feil</strong> und der <strong>Integrativen Validation nach Nicole Richard (IVA)</strong>.</p>
+      </div>
 
-  <div class="explain" id="explainBox" aria-live="polite">
-    <div class="tag" id="explainTag"></div>
-    <h3>Warum?</h3>
-    <div id="explainText"></div>
-  </div>
+      <div class="card">
+        <h2>So geht Validation</h2>
+        <ol class="steps">
+          <li><span class="step-num" aria-hidden="true">1</span><span class="step-text"><strong>Wahrnehmen:</strong> Welches Gefühl, welcher Antrieb steckt dahinter?</span></li>
+          <li><span class="step-num" aria-hidden="true">2</span><span class="step-text"><strong>Spiegeln:</strong> In kurzen Sätzen sagen, was du wahrnimmst.</span></li>
+          <li><span class="step-num" aria-hidden="true">3</span><span class="step-text"><strong>Weiterführen:</strong> Allgemein darüber sprechen, ohne zu korrigieren.</span></li>
+        </ol>
+        <div class="dodont">
+          <div class="dd-box yes">
+            <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Hilft</h3>
+            <ul>
+              <li>Kurze Sätze</li>
+              <li>Gefühl benennen</li>
+              <li>Sachliche W-Fragen: wer, was, wo, wann, wie</li>
+              <li>Selbst ruhig bleiben</li>
+            </ul>
+          </div>
+          <div class="dd-box no">
+            <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Hilft nicht</h3>
+            <ul>
+              <li>Korrigieren</li>
+              <li>Warum-Fragen</li>
+              <li>Ablenken oder mitspielen</li>
+              <li>Drohen oder befehlen</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="start-actions">
+        <button class="start-btn primary" id="btn-long" type="button">Training starten<small>12 Situationen, ca. 8 Minuten</small></button>
+        <button class="start-btn secondary" id="btn-short" type="button">Kurze Runde<small>6 zufällige Situationen</small></button>
+      </div>
+
+      <details class="fold">
+        <summary>Quellen und Hinweis<svg class="ic chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="fold-body">
+          <ul>
+            <li>I care Pflege. Stuttgart: Thieme; 2025: 1484–1485.</li>
+            <li>Pflege konkret Neurologie Psychiatrie. 6. Auflage. München: Elsevier. Kap. 22.5.3.</li>
+            <li>Feil N. Validation. Ein Weg zum Verständnis verwirrter alter Menschen.</li>
+            <li>Richard N. Integrative Validation (IVA).</li>
+          </ul>
+          <p class="fold-note">Die Situationen sind erfunden. Das Training ersetzt keine Anleitung in der Praxis.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- Frage -->
+  <section id="view-quiz" hidden aria-label="Situation">
+    <div class="card quiz-card">
+      <div class="quiz-meta"><span>Situation <strong id="q-pos">1</strong> von <strong id="q-total">12</strong></span><span class="mode-name" id="q-mode"></span></div>
+      <div class="bar" role="progressbar" id="q-bar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><div class="bar-fill" id="q-fill"></div></div>
+      <figure class="quote" id="q-quote" tabindex="-1">
+        <p class="quote-who" id="q-who"></p>
+        <blockquote class="quote-text" id="q-text" style="margin:0"></blockquote>
+      </figure>
+      <p class="ask" id="q-ask">Was sagst du?</p>
+      <div class="options" id="q-options" role="radiogroup" aria-labelledby="q-ask"></div>
+      <div class="feedback" id="q-feedback" aria-live="polite"></div>
+    </div>
+    <div class="actionbar" id="actionbar">
+      <button class="btn secondary btn-back" id="btn-back" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Zurück</span></button>
+      <button class="btn primary" id="btn-main" type="button" disabled>Antwort prüfen</button>
+    </div>
+  </section>
+
+  <!-- Ergebnis -->
+  <section id="view-result" hidden aria-labelledby="end-head">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card end-card" id="end-card" tabindex="-1">
+        <div class="end-kicker">Ergebnis</div>
+        <div class="end-score"><span id="end-points">0</span><small> / <span id="end-max">24</span></small></div>
+        <div class="end-score-label"><span id="end-perc">0</span> % der Punkte</div>
+        <h2 class="end-head" id="end-head"></h2>
+        <p class="end-text" id="end-text" hidden></p>
+        <div class="dist" id="end-dist" aria-label="Verteilung deiner Antworten"></div>
+        <div class="end-actions">
+          <button class="btn primary" id="btn-again" type="button">Noch einmal</button>
+          <button class="btn secondary" id="btn-home" type="button">Zum Start</button>
+        </div>
+      </div>
+      <h2 class="review-title">Zum Nachlesen</h2>
+      <div class="review" id="end-review"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <a href="https://florianloyns.com/Impressum/" target="_blank" rel="noopener noreferrer">Impressum</a>
+  </footer>
 </div>
-
-<div class="controls">
-  <button class="secondary" id="btnZurueck" type="button">Zurück</button>
-  <button id="btnWeiter" type="button">Erklärung anzeigen</button>
-  <button id="btnAuswerten" type="button" style="display:none;">Erklärung anzeigen</button>
-</div>
-
-<div class="ergebnis" id="ergebnisBox"></div>
-
-<script>
-function shuffle(array){
-  for(var i=array.length-1;i>0;i--){
-    var j = Math.floor(Math.random()*(i+1));
-    var temp = array[i];
-    array[i] = array[j];
-    array[j] = temp;
-  }
-  return array;
-}
-
-var fragen = shuffle([
-  {
-    situation: "Frau S. steht an der Tür: 'Ich muss nach Hause, meine Kinder warten!'",
-    handlung: "Ruhig daneben stehen. Auf Augenhöhe gehen. Nicht festhalten – lieber begleiten.",
-    optionen: [
-      { text: "'Ihre Kinder sind längst erwachsen. Sie wohnen doch hier.'", score: 0,
-        feedback: "Das korrigiert sie. Das hilft nicht – ihr Gefühl wird nicht gesehen." },
-      { text: "'Sie müssen nicht nach Hause. Setzen Sie sich jetzt hin.'", score: 0,
-        feedback: "Ein Befehl ohne Verständnis. Die Unruhe wird oft stärker." },
-      { text: "'Sie wollen nach Hause. Das macht Sie gerade unruhig. Ich bleibe kurz bei Ihnen.'", score: 2,
-        feedback: "Gut! Du sagst, was sie fühlt. Du gibst Sicherheit. Kein Streit." },
-      { text: "'Wenn Sie weiter aufstehen, stürzen Sie.'", score: 0,
-        feedback: "Warnung ohne Kontakt. Sie braucht erst Beruhigung." }
-    ],
-    merksatz: "Erst beruhigen, dann lenken."
-  },
-  {
-    situation: "Herr B. sagt: 'Da war eben ein Mann im Zimmer!'",
-    handlung: "Nicht lachen. Ruhig bleiben. Licht anmachen, wenn das beruhigt.",
-    optionen: [
-      { text: "'Da war niemand. Sie bilden sich das ein.'", score: 0,
-        feedback: "Das wertet ab. Die Angst wird oft größer." },
-      { text: "'Ich rufe sofort die Polizei!'", score: 0,
-        feedback: "Kann die Angst noch schlimmer machen." },
-      { text: "'Das hat Sie erschreckt. Ich bleibe kurz bei Ihnen. Wir schauen zusammen.'", score: 2,
-        feedback: "Gut! Du nimmst die Angst ernst. Du bist da." },
-      { text: "'Sie müssen einfach schlafen.'", score: 0,
-        feedback: "Das schiebt weg. Er bleibt unsicher." }
-    ],
-    merksatz: "Sicherheit geben ist wichtiger als Recht haben."
-  },
-  {
-    situation: "Herr P. hält seine Geldbörse fest: 'Die wollen mir was wegnehmen!'",
-    handlung: "Hände zeigen. Nicht nach der Börse greifen. Ruhig sprechen.",
-    optionen: [
-      { text: "'Sie wollen sicher sein, dass alles da ist. Wollen wir zusammen nachsehen?'", score: 2,
-        feedback: "Sehr gut! Du verstehst sein Bedürfnis (Sicherheit). Du bietest Hilfe an." },
-      { text: "'Wir können kurz prüfen: Geldbörse, Schlüssel, Handy. Sie sagen Stopp, wenn es passt.'", score: 1,
-        feedback: "Okay! Du gibst ihm Kontrolle." },
-      { text: "'Niemand nimmt Ihnen was weg. Beruhigen Sie sich.'", score: 0,
-        feedback: "Das wischt sein Gefühl weg. Hilft nicht." },
-      { text: "'Das ist Unsinn.'", score: 0,
-        feedback: "Das wertet ab. Das Misstrauen wird oft stärker." }
-    ],
-    merksatz: "Auswahl geben beruhigt."
-  },
-  {
-    situation: "Frau M. weint: 'Wo ist meine Mutter? Die muss mich abholen.'",
-    handlung: "Hinsetzen oder in die Hocke gehen. Taschentuch anbieten. Nicht korrigieren.",
-    optionen: [
-      { text: "'Sie vermissen Ihre Mutter. Das ist gerade traurig. Ich bin kurz bei Ihnen.'", score: 2,
-        feedback: "Sehr gut! Du sagst das Gefühl. Du bist da. Das beruhigt." },
-      { text: "'Wollen wir zusammen einen Tee trinken und kurz warten?'", score: 1,
-        feedback: "Der gemeinsame Tee beruhigt – aber das „kurz warten\" bestätigt stillschweigend die Erwartung, dass die Mutter tatsächlich kommt. Noch besser: das „warten\" weglassen und zuerst das Gefühl benennen („Sie vermissen Ihre Mutter – wollen wir zusammen einen Tee trinken?\")." },
-      { text: "'Ihre Mutter lebt nicht mehr.'", score: 0,
-        feedback: "Das kann wie eine neue schlimme Nachricht wirken." },
-      { text: "'Jetzt hören Sie auf zu weinen.'", score: 0,
-        feedback: "Das wertet ab. Die Beziehung leidet." }
-    ],
-    merksatz: "Erst begleiten, dann ablenken."
-  },
-  {
-    situation: "Frau L. fragt zum fünften Mal: 'Wann gibt es denn endlich Mittagessen?'",
-    handlung: "Ruhig bleiben. Nicht genervt zeigen. Einen Zettel oder die Uhr zeigen.",
-    optionen: [
-      { text: "'Das habe ich Ihnen doch gerade schon gesagt!'", score: 0,
-        feedback: "Klingt genervt. Das macht Scham – und dann fragt sie oft noch mehr." },
-      { text: "'Sie fragen ständig das Gleiche. Das nervt.'", score: 0,
-        feedback: "Das verletzt. Die Unruhe wird größer." },
-      { text: "'Sie haben Hunger und warten. Es gibt um 12 Uhr. Ich zeige es kurz am Plan.'", score: 2,
-        feedback: "Gut! Du sagst das Gefühl. Du zeigst etwas zum Festhalten." },
-      { text: "'Keine Ahnung, ich habe keine Zeit.'", score: 0,
-        feedback: "Sie bleibt unsicher. Die Frage kommt wieder." }
-    ],
-    merksatz: "Wiederholung zeigt: Sie braucht Halt."
-  },
-  {
-    situation: "Frau R. ruft: 'Meine Handtasche ist weg! Jemand hat sie geklaut!'",
-    handlung: "Stimme runter. Nicht streiten. Erst beruhigen. Dann zusammen suchen.",
-    optionen: [
-      { text: "'Sie sind ganz aufgeregt. Die Tasche ist wichtig. Wir suchen zusammen.'", score: 2,
-        feedback: "Sehr gut! Du sagst das Gefühl. Du hilfst. Das bringt Ruhe." },
-      { text: "'Wo war die Tasche zuletzt? Wir suchen jetzt.'", score: 1,
-        feedback: "Okay, du hilfst." },
-      { text: "'Sie verlegen die dauernd. Das ist nichts Neues.'", score: 0,
-        feedback: "Das beschämt. Das macht es schlimmer." },
-      { text: "'Wenn Sie weiter so schreien, muss ich Sie beruhigen.'", score: 0,
-        feedback: "Das droht. Das kann eskalieren." }
-    ],
-    merksatz: "Ruhig bleiben, zusammen suchen, Schritt für Schritt."
-  },
-  {
-    situation: "Herr G. sagt: 'Ich bin hier falsch. Ich muss in mein Zimmer!' (Er ist bereits dort.)",
-    handlung: "Nicht korrigieren. Einen Anker zeigen (Foto, Lieblingsdecke, Namensschild).",
-    optionen: [
-      { text: "'Sie sind doch in Ihrem Zimmer! Sehen Sie das nicht?'", score: 0,
-        feedback: "Das korrigiert. Das macht oft Verwirrung oder Ärger." },
-      { text: "'Okay, dann gehen wir halt.'", score: 0,
-        feedback: "Das kann die Unruhe größer machen." },
-      { text: "'Hier fühlt es sich gerade nicht richtig an. Was fehlt Ihnen, damit es passt?'", score: 2,
-        feedback: "Gut! Du nimmst das Gefühl ernst. Du suchst einen Anker." },
-      { text: "'Sie müssen jetzt bleiben.'", score: 0,
-        feedback: "Das zwingt. Die Beziehung leidet." }
-    ],
-    merksatz: "Nicht streiten – ankommen lassen."
-  },
-  {
-    situation: "Frau H. schiebt den Teller weg: 'Das Essen ist vergiftet!'",
-    handlung: "Ruhig bleiben. Nicht lachen. Auswahl geben (Tee, Joghurt, anderes Essen).",
-    optionen: [
-      { text: "'Das macht Ihnen Angst. Sie wollen sicher sein. Wollen wir was anderes holen?'", score: 2,
-        feedback: "Sehr gut! Du sagst das Gefühl. Du gibst Auswahl." },
-      { text: "'Wollen Sie erst einen Tee? Oder wir holen etwas, das Sie selbst auswählen?'", score: 1,
-        feedback: "Okay! Du gibst Auswahl." },
-      { text: "'Das stimmt nicht. Essen Sie jetzt.'", score: 0,
-        feedback: "Das drückt. Die Verweigerung wird oft stärker." },
-      { text: "'Dann essen Sie halt nichts.'", score: 0,
-        feedback: "Das lässt die Angst offen. Kann gefährlich werden." }
-    ],
-    merksatz: "Klein anfangen. Nicht drücken."
-  },
-  {
-    situation: "Herr T. sagt: 'Ich muss gleich zur Schule, sonst gibt es Ärger.'",
-    handlung: "Ruhig bleiben. Nicht korrigieren. Umlenken: 'Wir machen uns bereit.'",
-    optionen: [
-      { text: "'Sie gehen doch nicht mehr zur Schule.'", score: 0,
-        feedback: "Das korrigiert. Das kann beschämen." },
-      { text: "'Okay, dann los!'", score: 0,
-        feedback: "Direkt mitzugehen ohne Rahmung ist riskant: Es bestätigt die Zeitsprung-Wahrnehmung und kann Stress auslösen, wenn der „Schulweg\" nicht gefunden wird. Sanftes Mitgehen ist nur in Kombination mit einer vorbereitenden Handlung sinnvoll (siehe beste Antwort)." },
-      { text: "'Sie wollen keinen Ärger. Okay. Wir machen uns kurz bereit und schauen, ob alles stimmt.'", score: 2,
-        feedback: "Gut! Du verstehst sein Gefühl. Du lenkst um mit „vorbereiten\"." },
-      { text: "'Setzen Sie sich. Punkt.'", score: 0,
-        feedback: "Das zwingt. Der Widerstand wird größer." }
-    ],
-    merksatz: "„Vorbereiten\" ist ein guter Umlenker."
-  },
-  {
-    situation: "Frau E. sagt leise: 'Alle lassen mich allein.'",
-    handlung: "Hinsetzen. Ruhig in der Nähe bleiben. Hand anbieten, wenn passend.",
-    optionen: [
-      { text: "'Das fühlt sich einsam an. Ich setze mich kurz zu Ihnen.'", score: 2,
-        feedback: "Sehr gut! Du sagst das Gefühl. Du bist da." },
-      { text: "'Ach was, wir sind doch da.'", score: 1,
-        feedback: "Gut gemeint – aber das kann wie Wegwischen wirken." },
-      { text: "'Das stimmt nicht. Gestern war doch Besuch.'", score: 0,
-        feedback: "Fakten helfen hier nicht. Das Gefühl bleibt." },
-      { text: "'Dann gehen Sie halt raus unter Leute.'", score: 0,
-        feedback: "Ein Ratschlag ohne Kontakt. Hilft meistens nicht." }
-    ],
-    merksatz: "Erst Beziehung, dann Aktion."
-  },
-  {
-    situation: "Spätnachmittag: Frau J. läuft hin und her: 'Hier stimmt was nicht … irgendwas ist falsch!'",
-    handlung: "Leiser machen (Radio aus, weniger Leute). Ruhig begleiten. Ruhigen Platz anbieten.",
-    optionen: [
-      { text: "'Nein, alles ist normal. Setzen Sie sich.'", score: 0,
-        feedback: "Das wischt weg und befiehlt. Die Unruhe bleibt." },
-      { text: "'Was ist denn falsch? Sagen Sie es endlich!'", score: 0,
-        feedback: "Das drückt. Das kann überfordern." },
-      { text: "'Sie wirken angespannt. Kommen Sie, wir gehen kurz an einen ruhigen Platz.'", score: 2,
-        feedback: "Gut! Du sagst das Gefühl. Du machst etwas Einfaches." },
-      { text: "'Wenn Sie nicht aufhören, rufe ich jemanden.'", score: 0,
-        feedback: "Das droht. Das kann eskalieren." }
-    ],
-    merksatz: "Erst ruhig machen, dann weiter."
-  },
-  {
-    situation: "Frau K. sagt: 'Die Jacke ist nicht meine. Die haben die vertauscht.'",
-    handlung: "Nicht streiten. Zusammen kurz prüfen (Etikett, Name). Wenn es nicht klappt: beruhigen.",
-    optionen: [
-      { text: "'Das fühlt sich falsch an. Wollen wir kurz zusammen schauen, welche Ihre ist?'", score: 2,
-        feedback: "Sehr gut! Du sagst das Gefühl. Ihr prüft zusammen." },
-      { text: "'Hier steht Ihr Name. Das ist Ihre Jacke.'", score: 1,
-        feedback: "Okay, wenn ruhig gesagt. Manchmal reicht es – manchmal nicht." },
-      { text: "'Das ist doch Quatsch. Sie sehen doch, dass das Ihre ist.'", score: 0,
-        feedback: "Das wertet ab. Das macht es oft schlimmer." },
-      { text: "'Sie machen immer Theater.'", score: 0,
-        feedback: "Das verletzt die Beziehung. Die Unruhe wird größer." }
-    ],
-    merksatz: "Kurz prüfen – wenn nicht, beruhigen."
-  }
-]);
-
-var index = 0;
-var selections = [];
-var explanationShown = [];
-var maxScore = 0;
-
-for (var i = 0; i < fragen.length; i++) {
-  selections.push(null);
-  explanationShown.push(false);
-
-  var maxInQuestion = 0;
-  for (var j = 0; j < fragen[i].optionen.length; j++) {
-    if (fragen[i].optionen[j].score > maxInQuestion) {
-      maxInQuestion = fragen[i].optionen[j].score;
-    }
-  }
-  maxScore += maxInQuestion;
-}
-
-var progressEl = document.getElementById("progress");
-var cardEl = document.getElementById("frageCard");
-var formEl = document.getElementById("formAntworten");
-var situationEl = document.getElementById("situationText");
-var explainBox = document.getElementById("explainBox");
-var explainTag = document.getElementById("explainTag");
-var explainText = document.getElementById("explainText");
-var btnBack = document.getElementById("btnZurueck");
-var btnNext = document.getElementById("btnWeiter");
-var btnFinish = document.getElementById("btnAuswerten");
-var resultEl = document.getElementById("ergebnisBox");
-
-function currentSelectedIndex() {
-  var checked = formEl.querySelector('input[type="radio"]:checked');
-  if (!checked) return null;
-  return parseInt(checked.value, 10);
-}
-
-function setExplainVisible(visible) {
-  explainBox.style.display = visible ? "block" : "none";
-}
-
-function lockOptions(locked) {
-  var inputs = formEl.querySelectorAll('input[type="radio"]');
-  for (var i = 0; i < inputs.length; i++) inputs[i].disabled = locked;
-}
-
-function tagForScore(score) {
-  if (score >= 2) return { cls: "ok", text: "Gut!" };
-  if (score === 1) return { cls: "meh", text: "Geht so" };
-  return { cls: "bad", text: "Nicht gut" };
-}
-
-function ensureMehHint(feedbackText) {
-  if (!feedbackText) return "";
-  if (/noch besser/i.test(feedbackText)) return feedbackText;
-  return feedbackText + " Noch besser: erst kurz das Gefühl benennen (z. B. „Das macht Ihnen Angst / Sie wollen sicher sein.\"), dann erst die Lösung.";
-}
-
-function showExplanationForChoice(frage, chosenOpt) {
-  var t = tagForScore(chosenOpt.score);
-  explainTag.className = "tag " + t.cls;
-  explainTag.textContent = t.text;
-
-  explainText.innerHTML = "";
-
-  var fb = chosenOpt.feedback;
-  if (chosenOpt.score === 1) fb = ensureMehHint(fb);
-
-  var p1 = document.createElement("p");
-  p1.style.margin = "0";
-  p1.textContent = fb;
-
-  var p2 = document.createElement("p");
-  p2.style.margin = "10px 0 0 0";
-  p2.innerHTML = "<strong>Merke:</strong> " + frage.merksatz;
-
-  var p3 = document.createElement("p");
-  p3.style.margin = "10px 0 0 0";
-  p3.innerHTML = "<strong>Das kannst du tun:</strong> " + frage.handlung;
-
-  explainText.appendChild(p1);
-  explainText.appendChild(p2);
-  explainText.appendChild(p3);
-}
-
-function updateButtons() {
-  var isLast = index === fragen.length - 1;
-
-  btnBack.style.display = index === 0 ? "none" : "inline-block";
-  btnNext.style.display = isLast ? "none" : "inline-block";
-  btnFinish.style.display = isLast ? "inline-block" : "none";
-
-  var explained = explanationShown[index];
-  if (!isLast) {
-    btnNext.textContent = explained ? "Nächste Frage" : "Erklärung anzeigen";
-  } else {
-    btnFinish.textContent = explained ? "Auswerten" : "Erklärung anzeigen";
-  }
-}
-
-function render() {
-  progressEl.textContent = "Frage " + (index + 1) + " von " + fragen.length;
-  var f = fragen[index];
-  situationEl.textContent = f.situation;
-
-  try { situationEl.focus(); } catch(e){}
-
-  if (!f._shuffled) {
-    var copy = [];
-    for (var i = 0; i < f.optionen.length; i++) copy.push(f.optionen[i]);
-    f._shuffled = shuffle(copy);
-  }
-  var options = f._shuffled;
-
-  formEl.innerHTML = "";
-  cardEl.classList.remove("unbeantwortet");
-
-  for (var i = 0; i < options.length; i++) {
-    var opt = options[i];
-    var id = "opt_" + index + "_" + i;
-
-    var label = document.createElement("label");
-    label.className = "option";
-    label.htmlFor = id;
-
-    var input = document.createElement("input");
-    input.type = "radio";
-    input.name = "frage_" + index;
-    input.id = id;
-    input.value = i;
-
-    if (selections[index] === i) input.checked = true;
-
-    var text = document.createElement("div");
-    text.textContent = opt.text;
-
-    label.appendChild(input);
-    label.appendChild(text);
-    formEl.appendChild(label);
-  }
-
-  if (explanationShown[index] && selections[index] !== null) {
-    var chosen = f._shuffled[selections[index]];
-    showExplanationForChoice(f, chosen);
-    setExplainVisible(true);
-    lockOptions(true);
-  } else {
-    setExplainVisible(false);
-    lockOptions(false);
-  }
-
-  updateButtons();
-}
-
-function requireSelectionOrStored() {
-  var selIdx = currentSelectedIndex();
-  if (selIdx === null && selections[index] === null) {
-    cardEl.classList.add("unbeantwortet");
-    return null;
-  }
-  cardEl.classList.remove("unbeantwortet");
-  return selIdx;
-}
-
-function showExplanationStep(selIdxMaybe) {
-  var f = fragen[index];
-  var effectiveIdx = (selIdxMaybe !== null) ? selIdxMaybe : selections[index];
-  selections[index] = effectiveIdx;
-
-  var chosen = f._shuffled[effectiveIdx];
-  showExplanationForChoice(f, chosen);
-  setExplainVisible(true);
-  explanationShown[index] = true;
-  lockOptions(true);
-  updateButtons();
-}
-
-btnNext.addEventListener("click", function() {
-  var selIdx = requireSelectionOrStored();
-  if (selIdx === null && selections[index] === null) return;
-
-  if (!explanationShown[index]) {
-    showExplanationStep(selIdx);
-    return;
-  }
-
-  if (index < fragen.length - 1) {
-    index++;
-    render();
-  }
-});
-
-// Bugfix: Auswahl beim Zurück-Klick speichern (wenn noch keine Erklärung gezeigt)
-btnBack.addEventListener("click", function() {
-  var selIdx = currentSelectedIndex();
-  if (selIdx !== null && !explanationShown[index]) {
-    selections[index] = selIdx;
-  }
-  if (index > 0) index--;
-  render();
-});
-
-btnFinish.addEventListener("click", function() {
-  var selIdx = requireSelectionOrStored();
-  if (selIdx === null && selections[index] === null) return;
-
-  if (!explanationShown[index]) {
-    showExplanationStep(selIdx);
-    return;
-  }
-
-  var totalScore = 0;
-  var countOk = 0, countMeh = 0, countBad = 0;
-
-  for (var q = 0; q < fragen.length; q++) {
-    var fr = fragen[q];
-    var picked = fr._shuffled[selections[q]];
-    totalScore += picked.score;
-
-    if (picked.score >= 2) countOk++;
-    else if (picked.score === 1) countMeh++;
-    else countBad++;
-  }
-
-  var perc = Math.round((totalScore / maxScore) * 100);
-
-  var headline = "";
-  var level = "";
-  var tipp = "";
-
-  if (perc >= 80) {
-    headline = "Super!";
-    level = "Du machst das richtig gut.";
-    tipp = "Du triffst meistens das Gefühl und gibst Sicherheit. In stressigen Momenten: Stimme runter, kurzer Satz, dann eine kleine Handlung anbieten.";
-  } else if (perc >= 55) {
-    headline = "Gut!";
-    level = "Gute Basis – da geht noch mehr.";
-    tipp = "Du bist oft nah dran. Sag fast immer zuerst ein Gefühl in einfachen Worten („Das macht Sie unruhig / traurig / erschrocken.\"). Dann erst die Lösung.";
-  } else {
-    headline = "Weiter üben!";
-    level = "Übung macht den Meister.";
-    tipp = "Du rutschst noch oft ins Korrigieren oder Anweisen. Trick: Erst Kontakt + Gefühl. Dann eine kleine, einfache Handlung anbieten.";
-  }
-
-  var reviewHtml = "";
-  for (var r = 0; r < fragen.length; r++) {
-    var fr2 = fragen[r];
-    var picked2 = fr2._shuffled[selections[r]];
-    var t = tagForScore(picked2.score);
-    var fb = picked2.score === 1 ? ensureMehHint(picked2.feedback) : picked2.feedback;
-
-    reviewHtml += "<div class='review-item'>" +
-      "<div class='qtitle'>Frage " + (r + 1) + "</div>" +
-      "<div class='small muted'>" + fr2.situation + "</div>" +
-      "<div style='margin-top:10px;'>" +
-      "<span class='tag " + t.cls + "'>" + t.text + "</span>" +
-      "<div style='margin-top:8px;'><strong>Deine Antwort:</strong> " + picked2.text + "</div>" +
-      "<div style='margin-top:6px;'>" + fb + "</div>" +
-      "<div class='small' style='margin-top:8px;'><strong>Merke:</strong> " + fr2.merksatz + "</div>" +
-      "<div class='small' style='margin-top:6px;'><strong>Das kannst du tun:</strong> " + fr2.handlung + "</div>" +
-      "</div></div>";
-  }
-
-  resultEl.innerHTML =
-    "<h2>" + headline + "</h2>" +
-    "<p><strong>" + level + "</strong></p>" +
-    "<p>" + totalScore + " von " + maxScore + " Punkten (" + perc + "%)</p>" +
-
-    "<div style='background:var(--tag-bg); border:1px solid var(--border-soft); border-radius:10px; padding:14px; margin:16px 0;'>" +
-    "<h3 style='margin:0 0 8px 0; font-size:15px;'>Deine Ampel</h3>" +
-    "<div class='small'>Gut: <strong>" + countOk + "</strong> &nbsp;|&nbsp; Geht so: <strong>" + countMeh + "</strong> &nbsp;|&nbsp; Nicht gut: <strong>" + countBad + "</strong></div>" +
-    "</div>" +
-
-    "<div style='background:#f0f7ff; border:1px solid #b3d4fc; border-radius:10px; padding:14px; margin:16px 0;'>" +
-    "<h3 style='margin:0 0 8px 0; font-size:15px;'>Dein Tipp</h3>" +
-    "<p style='margin:0; font-size:14px;'>" + tipp + "</p></div>" +
-
-    "<div style='background:#fffef0; border:1px solid #e7d27c; border-radius:10px; padding:14px; margin:16px 0;'>" +
-    "<h3 style='margin:0 0 8px 0; font-size:15px;'>Kurz wichtig: Validation ist nicht Belügen</h3>" +
-    "<p style='margin:0; font-size:14px;'>Du musst nicht zustimmen. Du nimmst das <strong>Gefühl</strong> ernst (Angst, Trauer, Unruhe) und gibst Sicherheit. Darum geht's. Das ist auch nicht dasselbe wie die „therapeutische Lüge\" – bei der Validation bleibst du wahrhaftig, du fokussierst nur die emotionale Ebene.</p></div>" +
-
-    "<div style='background:#f5fff5; border:1px solid #6bb36b; border-radius:10px; padding:14px; margin:16px 0;'>" +
-    "<h3 style='margin:0 0 8px 0; font-size:15px;'>So geht Validation – 3 Schritte</h3>" +
-    "<p style='margin:4px 0; font-size:14px;'><strong>1.</strong> Gefühl sagen („Das macht Sie unruhig.\")</p>" +
-    "<p style='margin:4px 0; font-size:14px;'><strong>2.</strong> Sicherheit geben („Ich bin da.\")</p>" +
-    "<p style='margin:4px 0; font-size:14px;'><strong>3.</strong> Kleine Handlung anbieten („Wir schauen zusammen.\")</p>" +
-    "<p class='small muted' style='margin-top:8px;'>Grundlage: Validation nach Naomi Feil; im deutschen Pflegealltag meist als Integrative Validation nach Nicole Richard (IVA) angewandt.</p></div>" +
-
-    "<div style='background:#fff5f5; border:1px solid #d46a6a; border-radius:10px; padding:14px; margin:16px 0;'>" +
-    "<h3 style='margin:0 0 8px 0; font-size:15px;'>Das lieber nicht</h3>" +
-    "<ul style='margin:0; padding-left:20px; font-size:14px;'>" +
-    "<li>Korrigieren („Das stimmt nicht.\")</li>" +
-    "<li>Drohen („Wenn Sie nicht …\")</li>" +
-    "<li>Genervt klingen („Das habe ich doch schon gesagt!\")</li>" +
-    "<li>Befehlen ohne Kontakt („Setzen Sie sich.\")</li></ul></div>" +
-
-    "<details><summary>Alle Antworten nochmal ansehen</summary>" + reviewHtml + "</details>" +
-    "<div class='controls' style='margin-top:16px;'><button class='secondary' type='button' id='btnNeu'>Nochmal üben</button></div>";
-
-  resultEl.style.display = "block";
-  resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
-
-  document.getElementById("btnNeu").addEventListener("click", function() {
-    location.reload();
-  });
-});
-
-render();
-</script>
-
-<footer>
-  <a href="https://florianloyns.com/Impressum/" target="_blank" rel="noopener noreferrer">Impressum</a>
-</footer>
 
 <script>
 // PWA: Service Worker registrieren
@@ -714,25 +495,430 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 <script>
-(function() {
-  function syncThemeIcon() {
-    var isDark = document.documentElement.classList.contains('dark') ||
-      (!document.documentElement.classList.contains('light') && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    document.getElementById('theme-icon-sun').style.display = isDark ? 'block' : 'none';
-    document.getElementById('theme-icon-moon').style.display = isDark ? 'none' : 'block';
-  }
-  try { var s = localStorage.getItem('theme'); if (s) document.documentElement.classList.add(s); } catch(e){}
-  syncThemeIcon();
-  document.getElementById('theme-btn').addEventListener('click', function() {
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- Farbschema ---------- */
+  function isDarkNow() {
     var html = document.documentElement;
-    var isDark = html.classList.contains('dark') ||
+    return html.classList.contains('dark') ||
       (!html.classList.contains('light') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function syncThemeIcon() {
+    var dark = isDarkNow();
+    $('theme-icon-sun').style.display = dark ? 'block' : 'none';
+    $('theme-icon-moon').style.display = dark ? 'none' : 'block';
+  }
+  try { var saved = localStorage.getItem('theme'); if (saved) document.documentElement.classList.add(saved); } catch (e) {}
+  syncThemeIcon();
+  $('theme-btn').addEventListener('click', function () {
+    var dark = isDarkNow();
+    var html = document.documentElement;
     html.classList.remove('dark', 'light');
-    html.classList.add(isDark ? 'light' : 'dark');
-    try { localStorage.setItem('theme', isDark ? 'light' : 'dark'); } catch(e){}
+    html.classList.add(dark ? 'light' : 'dark');
+    try { localStorage.setItem('theme', dark ? 'light' : 'dark'); } catch (e) {}
     syncThemeIcon();
   });
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncThemeIcon);
+  try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncThemeIcon); } catch (e) {}
+
+  /* ---------- Symbole (Lucide-Stil, feste Zeichenketten) ---------- */
+  var ICON = {
+    check: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+    x: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+    half: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>',
+    bulb: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>',
+    hand: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-5.9-2.3l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"/></svg>',
+    chev: '<svg class="ic chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
+  };
+  var LEVEL = {
+    2: { cls: 'ok', label: 'Passt gut', icon: ICON.check },
+    1: { cls: 'meh', label: 'Geht, aber …', icon: ICON.half },
+    0: { cls: 'bad', label: 'Hilft nicht', icon: ICON.x }
+  };
+
+  /* ---------- Daten: 12 Situationen ---------- */
+  var SITUATIONEN = [
+    { wer: 'Frau S. steht an der Tür', zitat: 'Ich muss nach Hause, meine Kinder warten!',
+      tun: 'Ruhig neben sie stellen, auf Augenhöhe. Nicht festhalten, lieber ein Stück mitgehen.',
+      antworten: [
+        { p: 2, t: 'Sie sorgen sich um Ihre Kinder. Sie waren immer für sie da.', r: 'Du benennst die Sorge und den Antrieb dahinter: Verantwortung. Sie fühlt sich verstanden.' },
+        { p: 1, t: 'Kommen Sie, wir trinken erst einmal einen Kaffee.', r: 'Freundlich, aber du lenkst ab. Die Sorge bleibt und kommt gleich wieder.' },
+        { p: 0, t: 'Ihre Kinder sind längst erwachsen. Sie wohnen doch hier.', r: 'Du korrigierst. Ihr Gefühl wird nicht gesehen, die Unruhe wächst.' },
+        { p: 0, t: 'Sie müssen nicht nach Hause. Setzen Sie sich jetzt hin.', r: 'Ein Befehl ohne Verständnis. Die Unruhe wird meist stärker.' }
+      ],
+      merke: 'Erst die Sorge spiegeln. Dann bleiben.' },
+    { wer: 'Herr B. sagt nachts', zitat: 'Da war eben ein Mann im Zimmer!',
+      tun: 'Nicht lachen, ruhig bleiben, Licht anmachen. Wenn so etwas neu auftritt: weitergeben, dahinter kann ein Delir stecken.',
+      antworten: [
+        { p: 2, t: 'Das hat Sie erschreckt. Ich bin jetzt bei Ihnen.', r: 'Du nimmst die Angst ernst und gibst Sicherheit.' },
+        { p: 1, t: 'Was haben Sie gesehen? Wo stand er?', r: 'Sachliche W-Fragen zeigen, dass du ihn ernst nimmst. Noch besser, wenn du vorher den Schreck benennst.' },
+        { p: 0, t: 'Da war niemand. Das bilden Sie sich ein.', r: 'Das wertet ab. Die Angst wird meist größer.' },
+        { p: 0, t: 'Sie müssen jetzt einfach schlafen.', r: 'Das schiebt die Angst weg. Er bleibt unsicher.' }
+      ],
+      merke: 'Sicherheit geben ist wichtiger als Recht haben.' },
+    { wer: 'Herr P. hält seine Geldbörse fest', zitat: 'Die wollen mir was wegnehmen!',
+      tun: 'Hände offen zeigen. Nicht nach der Börse greifen. Ruhig sprechen.',
+      antworten: [
+        { p: 2, t: 'Sie passen gut auf Ihre Sachen auf. Das ist Ihnen wichtig.', r: 'Du benennst den Antrieb: Ordnung und Sicherheit. Er muss sich nicht verteidigen.' },
+        { p: 1, t: 'Wollen wir zusammen nachsehen, ob alles da ist?', r: 'Ein gutes Angebot. Noch besser, wenn du vorher sagst, was du wahrnimmst.' },
+        { p: 0, t: 'Niemand nimmt Ihnen etwas weg. Beruhigen Sie sich.', r: 'Das wischt sein Gefühl weg.' },
+        { p: 0, t: 'Das ist doch Unsinn.', r: 'Das wertet ab. Das Misstrauen wird stärker.' }
+      ],
+      merke: 'Wer misstraut, will Sicherheit. Benenne das.' },
+    { wer: 'Frau M. weint', zitat: 'Wo ist meine Mutter? Die muss mich abholen.',
+      tun: 'Dazusetzen oder in die Hocke gehen. Taschentuch anbieten. Die Trauer aushalten.',
+      antworten: [
+        { p: 2, t: 'Sie vermissen Ihre Mutter. Sie fehlt Ihnen sehr.', r: 'Du sprichst die Sehnsucht aus. Das tröstet mehr als jede Erklärung.' },
+        { p: 1, t: 'Wollen wir einen Tee trinken und zusammen warten?', r: 'Der Tee tut gut. Aber ‚warten‘ verspricht, dass die Mutter kommt. Lass das weg und benenne zuerst das Gefühl.' },
+        { p: 0, t: 'Ihre Mutter lebt nicht mehr.', r: 'Das kann wie eine neue Todesnachricht wirken.' },
+        { p: 0, t: 'Jetzt hören Sie auf zu weinen.', r: 'Das verbietet das Gefühl. Die Beziehung leidet.' }
+      ],
+      merke: 'Trauer aushalten, nicht wegtrösten.' },
+    { wer: 'Frau L. fragt zum fünften Mal', zitat: 'Wann gibt es denn endlich Mittagessen?',
+      tun: 'Ruhig bleiben, nicht genervt wirken. Auf die Uhr oder den Speiseplan zeigen.',
+      antworten: [
+        { p: 2, t: 'Sie haben Hunger und warten. Um zwölf gibt es Essen, ich zeige es Ihnen auf dem Plan.', r: 'Du benennst das Gefühl und gibst etwas zum Festhalten.' },
+        { p: 1, t: 'Um zwölf Uhr.', r: 'Richtig, aber die Frage kommt wieder. Benenne das Warten und zeig es ihr.' },
+        { p: 0, t: 'Das habe ich Ihnen doch gerade schon gesagt!', r: 'Das klingt genervt und beschämt. Danach fragt sie oft noch häufiger.' },
+        { p: 0, t: 'Ich habe jetzt keine Zeit.', r: 'Sie bleibt unsicher. Die Frage kommt wieder.' }
+      ],
+      merke: 'Wer immer wieder fragt, sucht Halt.' },
+    { wer: 'Frau R. ruft', zitat: 'Meine Handtasche ist weg! Jemand hat sie gestohlen!',
+      tun: 'Leiser sprechen als sie. Nicht streiten. Dann zusammen suchen.',
+      antworten: [
+        { p: 2, t: 'Sie sind ganz aufgeregt. Die Tasche ist Ihnen wichtig. Wir suchen zusammen.', r: 'Gefühl benannt, Hilfe angeboten. Das bringt Ruhe.' },
+        { p: 1, t: 'Wo hatten Sie die Tasche zuletzt?', r: 'Eine sachliche W-Frage passt. Noch besser, wenn du vorher die Aufregung benennst.' },
+        { p: 0, t: 'Sie verlegen die doch ständig.', r: 'Das beschämt und macht es schlimmer.' },
+        { p: 0, t: 'Wenn Sie weiter so schreien, gehe ich.', r: 'Das ist eine Drohung. Die Lage kann kippen.' }
+      ],
+      merke: 'Erst das Gefühl, dann die Suche.' },
+    { wer: 'Herr G. sagt in seinem Zimmer', zitat: 'Ich bin hier falsch. Ich muss in mein Zimmer!',
+      tun: 'Nicht korrigieren. Etwas Vertrautes zeigen: ein Foto, seine Decke.',
+      antworten: [
+        { p: 2, t: 'Hier fühlt es sich für Sie fremd an. Sie suchen einen Platz, an dem Sie sich auskennen.', r: 'Du nimmst das Fremdsein ernst. Danach kann etwas Vertrautes helfen.' },
+        { p: 1, t: 'Schauen Sie, da hängt doch Ihr Foto.', r: 'Ein vertrauter Gegenstand kann helfen. Ohne das Gefühl vorher wirkt es wie eine Korrektur.' },
+        { p: 0, t: 'Das ist doch Ihr Zimmer! Sehen Sie das nicht?', r: 'Das korrigiert und beschämt.' },
+        { p: 0, t: 'Sie bleiben jetzt hier.', r: 'Das ist Zwang. Die Unruhe wächst.' }
+      ],
+      merke: 'Nicht streiten, ankommen lassen.' },
+    { wer: 'Frau H. schiebt den Teller weg', zitat: 'Das Essen ist vergiftet!',
+      tun: 'Ruhig bleiben, nicht lachen. Später etwas anderes anbieten, das sie selbst auswählt. Wenn das neu ist: weitergeben.',
+      antworten: [
+        { p: 2, t: 'Sie trauen dem Essen nicht. Das macht Ihnen Angst.', r: 'Du benennst Misstrauen und Angst, ohne zu widersprechen und ohne zuzustimmen.' },
+        { p: 1, t: 'Möchten Sie lieber einen Joghurt? Den können Sie selbst aufmachen.', r: 'Ein gutes Angebot, weil sie die Kontrolle behält. Benenne vorher die Angst.' },
+        { p: 0, t: 'Das stimmt nicht. Essen Sie jetzt.', r: 'Druck verstärkt die Ablehnung.' },
+        { p: 0, t: 'Ja, das sieht wirklich komisch aus.', r: 'Damit bestätigst du die Vergiftung. Bestätige das Gefühl, nicht die Geschichte.' }
+      ],
+      merke: 'Das Gefühl bestätigen, nicht die Geschichte.' },
+    { wer: 'Herr T. sagt früh am Morgen', zitat: 'Ich muss gleich zur Schule, sonst gibt es Ärger.',
+      tun: 'Ruhig bleiben, zugewandt, Blickkontakt.',
+      antworten: [
+        { p: 2, t: 'Sie wollen pünktlich sein. Auf Sie konnte man sich immer verlassen.', r: 'Du sprichst den Antrieb an: Pünktlichkeit und Pflichtgefühl. Darüber kann er erzählen.' },
+        { p: 1, t: 'In Ordnung, wir machen uns fertig.', r: 'Das beruhigt vielleicht kurz. Aber du spielst eine Wirklichkeit mit, die nicht eintritt. Das kann später verunsichern.' },
+        { p: 0, t: 'Sie gehen doch schon lange nicht mehr zur Schule.', r: 'Das korrigiert und kann beschämen.' },
+        { p: 0, t: 'Setzen Sie sich. Schluss jetzt.', r: 'Das ist Zwang. Der Widerstand wächst.' }
+      ],
+      merke: 'Den Antrieb ansprechen: Pünktlichkeit, Pflichtgefühl.' },
+    { wer: 'Frau E. sagt leise', zitat: 'Alle lassen mich allein.',
+      tun: 'Dazusetzen. In der Nähe bleiben. Die Hand anbieten, wenn sie das mag.',
+      antworten: [
+        { p: 2, t: 'Sie fühlen sich allein. Ich setze mich zu Ihnen.', r: 'Du benennst das Gefühl und bist da.' },
+        { p: 0, t: 'Ach was, wir sind doch da.', r: 'Gut gemeint, aber es widerspricht ihrem Gefühl.' },
+        { p: 0, t: 'Das stimmt nicht. Gestern war doch Besuch da.', r: 'Fakten helfen hier nicht. Das Gefühl bleibt.' },
+        { p: 1, t: 'Soll ich Ihnen das Radio anmachen?', r: 'Freundlich, aber du lenkst ab. Das Gefühl bleibt.' }
+      ],
+      merke: 'Erst Beziehung, dann Angebot.' },
+    { wer: 'Später Nachmittag. Frau J. läuft hin und her', zitat: 'Hier stimmt was nicht, irgendwas ist falsch!',
+      tun: 'Reize verringern: Radio aus, weniger Menschen. Ein Stück mitgehen.',
+      antworten: [
+        { p: 2, t: 'Sie sind unruhig. Etwas fühlt sich nicht richtig an. Ich gehe ein Stück mit Ihnen.', r: 'Du benennst die Unruhe und begleitest.' },
+        { p: 1, t: 'Kommen Sie, wir gehen an einen ruhigen Platz.', r: 'Ruhe hilft. Benenne vorher, was du wahrnimmst.' },
+        { p: 0, t: 'Nein, alles ist in Ordnung. Setzen Sie sich.', r: 'Das widerspricht und befiehlt. Die Unruhe bleibt.' },
+        { p: 0, t: 'Warum sind Sie denn so unruhig?', r: 'Warum-Fragen überfordern. Sie kann den Grund nicht nennen.' }
+      ],
+      merke: 'Keine Warum-Fragen. Benenne, was du siehst.' },
+    { wer: 'Frau K. sagt', zitat: 'Die Jacke ist nicht meine. Die haben sie vertauscht.',
+      tun: 'Nicht streiten. Zusammen nachsehen: Etikett, Name.',
+      antworten: [
+        { p: 2, t: 'Sie achten auf Ihre Sachen. Wollen wir zusammen nachsehen?', r: 'Du benennst den Antrieb, Ordnung, und prüfst gemeinsam.' },
+        { p: 1, t: 'Hier steht Ihr Name. Das ist Ihre Jacke.', r: 'Ruhig gesagt reicht das manchmal. Wenn nicht, wird daraus ein Streit.' },
+        { p: 0, t: 'Das ist doch Quatsch. Sie sehen doch, dass das Ihre ist.', r: 'Das wertet ab.' },
+        { p: 0, t: 'Sie machen immer Theater.', r: 'Das verletzt die Beziehung.' }
+      ],
+      merke: 'Gemeinsam prüfen statt recht behalten.' }
+  ];
+
+  /* ---------- Hilfsfunktionen ---------- */
+  function shuffle(arr) { // Fisher-Yates
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function iconEl(svg) { var s = document.createElement('span'); s.innerHTML = svg; return s.firstChild; }
+  function quoted(t) { return '„' + t + '“'; }
+  function bestOf(sit) { for (var i = 0; i < sit.antworten.length; i++) if (sit.antworten[i].p === 2) return sit.antworten[i]; return null; }
+  function reducedMotion() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+
+  /* ---------- Zustand ---------- */
+  var state = { mode: 'long', items: [], index: 0 };
+  // items[i] = { sit, order: [antworten gemischt], chosen: null|idx, checked: bool }
+
+  function startRound(mode) {
+    state.mode = mode;
+    var pool = shuffle(SITUATIONEN.slice());
+    if (mode === 'short') pool = pool.slice(0, 6);
+    state.items = pool.map(function (sit) {
+      return { sit: sit, order: shuffle(sit.antworten.slice()), chosen: null, checked: false };
+    });
+    state.index = 0;
+    show('quiz');
+    renderQuestion();
+  }
+
+  function show(view) {
+    $('view-start').hidden = view !== 'start';
+    $('view-quiz').hidden = view !== 'quiz';
+    $('view-result').hidden = view !== 'result';
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- Frage-Ansicht ---------- */
+  function renderQuestion() {
+    var item = state.items[state.index];
+    var total = state.items.length;
+    var answered = state.items.filter(function (it) { return it.checked; }).length;
+    $('q-pos').textContent = String(state.index + 1);
+    $('q-total').textContent = String(total);
+    $('q-mode').textContent = state.mode === 'short' ? 'Kurze Runde' : 'Training';
+    $('q-fill').style.width = (answered / total * 100) + '%';
+    $('q-bar').setAttribute('aria-valuemax', String(total));
+    $('q-bar').setAttribute('aria-valuenow', String(answered));
+    $('q-who').textContent = item.sit.wer + ':';
+    $('q-text').textContent = quoted(item.sit.zitat);
+
+    var box = $('q-options');
+    box.textContent = '';
+    box.classList.toggle('checked', item.checked);
+    var name = 'antwort-' + state.index;
+    item.order.forEach(function (a, i) {
+      var lab = el('label', 'opt');
+      var inp = document.createElement('input');
+      inp.type = 'radio'; inp.name = name; inp.value = String(i);
+      inp.checked = item.chosen === i;
+      inp.disabled = item.checked;
+      var dot = el('span', 'opt-dot'); dot.setAttribute('aria-hidden', 'true');
+      var txt = el('span', 'opt-text', quoted(a.t));
+      var mark = el('span', 'opt-mark');
+      var sr = el('span', 'sr-only');
+      lab.appendChild(inp); lab.appendChild(dot); lab.appendChild(txt); lab.appendChild(mark); lab.appendChild(sr);
+      if (item.chosen === i) lab.classList.add('is-selected');
+      if (item.checked) {
+        if (item.chosen === i) {
+          var lv = LEVEL[a.p];
+          lab.classList.add('is-' + lv.cls);
+          mark.innerHTML = lv.icon;
+          sr.textContent = 'Deine Antwort: ' + lv.label;
+        } else if (a.p === 2) {
+          lab.classList.add('is-best');
+          mark.innerHTML = ICON.check;
+          sr.textContent = 'Beste Antwort';
+        } else {
+          lab.classList.add('is-dim');
+        }
+      }
+      inp.addEventListener('change', function () {
+        if (item.checked) return;
+        item.chosen = i;
+        var labs = box.querySelectorAll('.opt');
+        for (var k = 0; k < labs.length; k++) labs[k].classList.toggle('is-selected', k === i);
+        updateActions();
+      });
+      box.appendChild(lab);
+    });
+
+    renderFeedback(item);
+    updateActions();
+  }
+
+  function renderFeedback(item) {
+    var fb = $('q-feedback');
+    fb.textContent = '';
+    if (!item.checked || item.chosen === null) return;
+    var a = item.order[item.chosen];
+    var lv = LEVEL[a.p];
+
+    var rate = el('div', 'fb-part fb-rate ' + lv.cls);
+    var h = el('h3'); h.appendChild(iconEl(lv.icon)); h.appendChild(document.createTextNode(lv.label));
+    rate.appendChild(h);
+    rate.appendChild(el('p', null, a.r));
+    if (a.p < 2) {
+      var best = bestOf(item.sit);
+      var better = el('div', 'fb-better');
+      better.appendChild(el('strong', null, 'Besser so:'));
+      better.appendChild(el('span', null, quoted(best.t)));
+      rate.appendChild(better);
+    }
+    fb.appendChild(rate);
+
+    var merke = el('div', 'fb-part fb-merke');
+    var hm = el('h3'); hm.appendChild(iconEl(ICON.bulb)); hm.appendChild(document.createTextNode('Merke'));
+    merke.appendChild(hm);
+    merke.appendChild(el('p', null, item.sit.merke));
+    fb.appendChild(merke);
+
+    var tun = el('div', 'fb-part fb-tun');
+    var ht = el('h3'); ht.appendChild(iconEl(ICON.hand)); ht.appendChild(document.createTextNode('Dazu tust du'));
+    tun.appendChild(ht);
+    tun.appendChild(el('p', null, item.sit.tun));
+    fb.appendChild(tun);
+  }
+
+  function updateActions() {
+    var item = state.items[state.index];
+    var main = $('btn-main');
+    var last = state.index === state.items.length - 1;
+    if (!item.checked) {
+      main.textContent = 'Antwort prüfen';
+      main.disabled = item.chosen === null;
+    } else {
+      main.textContent = last ? 'Ergebnis ansehen' : 'Weiter';
+      main.disabled = false;
+    }
+    $('btn-back').querySelector('span').textContent = state.index === 0 ? 'Start' : 'Zurück';
+    $('btn-back').setAttribute('aria-label', state.index === 0 ? 'Zurück zum Start' : 'Zurück zur vorigen Situation');
+  }
+
+  function scrollToFeedback() {
+    var fb = $('q-feedback');
+    var bar = $('actionbar');
+    var rect = fb.getBoundingClientRect();
+    var barH = bar.getBoundingClientRect().height;
+    var visibleBottom = window.innerHeight - barH;
+    if (rect.top > visibleBottom - 60 || rect.bottom > visibleBottom) {
+      // Rückmeldung so weit hochholen, dass ihr Anfang gut sichtbar ist
+      var target = window.scrollY + rect.top - Math.max(16, Math.min(120, visibleBottom - rect.height - 16));
+      window.scrollTo({ top: Math.max(0, target), behavior: reducedMotion() ? 'auto' : 'smooth' });
+    }
+  }
+
+  function mainAction() {
+    var item = state.items[state.index];
+    if (!item.checked) {
+      if (item.chosen === null) return;
+      item.checked = true;
+      renderQuestion();
+      $('btn-main').focus({ preventScroll: true });
+      requestAnimationFrame(scrollToFeedback);
+      return;
+    }
+    if (state.index < state.items.length - 1) {
+      state.index++;
+      renderQuestion();
+      window.scrollTo(0, 0);
+      $('q-quote').focus({ preventScroll: true });
+    } else {
+      renderResult();
+    }
+  }
+
+  function backAction() {
+    if (state.index === 0) { show('start'); $('btn-long').focus({ preventScroll: true }); return; }
+    state.index--;
+    renderQuestion();
+    window.scrollTo(0, 0);
+    $('q-quote').focus({ preventScroll: true });
+  }
+
+  $('btn-main').addEventListener('click', mainAction);
+  $('btn-back').addEventListener('click', backAction);
+  $('q-options').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); mainAction(); }
+  });
+
+  /* ---------- Ergebnis ---------- */
+  function renderResult() {
+    var total = 0, max = 0, count = { 2: 0, 1: 0, 0: 0 };
+    state.items.forEach(function (it) {
+      var a = it.order[it.chosen];
+      total += a.p; max += 2; count[a.p]++;
+    });
+    var ratio = max ? total / max : 0;
+    $('end-points').textContent = String(total);
+    $('end-max').textContent = String(max);
+    $('end-perc').textContent = String(Math.round(ratio * 100));
+
+    var head, text = null;
+    if (ratio >= 0.8) { head = 'Du triffst den Ton.'; }
+    else if (ratio >= 0.55) { head = 'Die Richtung stimmt.'; text = 'Achte darauf, zuerst das Gefühl zu benennen und erst dann etwas vorzuschlagen.'; }
+    else { head = 'Das braucht Übung, wie bei allen.'; text = 'Merksatz: Das Gefühl ist echt, auch wenn die Geschichte nicht stimmt.'; }
+    $('end-head').textContent = head;
+    $('end-text').hidden = !text;
+    $('end-text').textContent = text || '';
+
+    var dist = $('end-dist');
+    dist.textContent = '';
+    [2, 1, 0].forEach(function (p) {
+      var lv = LEVEL[p];
+      var d = el('div', 'dist-item ' + lv.cls);
+      d.appendChild(iconEl(lv.icon));
+      d.appendChild(el('b', null, String(count[p])));
+      d.appendChild(el('span', null, lv.label));
+      dist.appendChild(d);
+    });
+
+    var rv = $('end-review');
+    rv.textContent = '';
+    state.items.forEach(function (it, n) {
+      var a = it.order[it.chosen];
+      var lv = LEVEL[a.p];
+      var best = bestOf(it.sit);
+      var det = el('details', 'fold');
+      var sum = el('summary');
+      sum.appendChild(el('span', 'rv-num', String(n + 1)));
+      var s = el('span', 'rv-sum');
+      s.appendChild(el('span', null, it.sit.wer));
+      var tag = el('span', 'tag ' + lv.cls); tag.appendChild(iconEl(lv.icon)); tag.appendChild(document.createTextNode(lv.label));
+      s.appendChild(tag);
+      sum.appendChild(s);
+      sum.appendChild(iconEl(ICON.chev));
+      det.appendChild(sum);
+
+      var body = el('div', 'fold-body rv-body');
+      function block(title, txt, withTag) {
+        var b = el('div', 'rv-block');
+        b.appendChild(el('h4', null, title));
+        b.appendChild(el('p', null, txt));
+        if (withTag) {
+          var t2 = el('span', 'tag ' + lv.cls); t2.appendChild(iconEl(lv.icon)); t2.appendChild(document.createTextNode(lv.label));
+          b.appendChild(t2);
+        }
+        body.appendChild(b);
+      }
+      block('Situation', it.sit.wer + ': ' + quoted(it.sit.zitat));
+      block('Deine Antwort', quoted(a.t), true);
+      block('Beste Antwort', quoted(best.t));
+      block('Merke', it.sit.merke);
+      det.appendChild(body);
+      rv.appendChild(det);
+    });
+
+    show('result');
+    $('end-card').focus({ preventScroll: true });
+  }
+
+  $('btn-again').addEventListener('click', function () { startRound(state.mode); $('q-quote').focus({ preventScroll: true }); });
+  $('btn-home').addEventListener('click', function () { show('start'); $('btn-long').focus({ preventScroll: true }); });
+  $('btn-long').addEventListener('click', function () { startRound('long'); $('q-quote').focus({ preventScroll: true }); });
+  $('btn-short').addEventListener('click', function () { startRound('short'); $('q-quote').focus({ preventScroll: true }); });
 })();
 </script>
 
