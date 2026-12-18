@@ -6,16 +6,16 @@
   <meta name="theme-color" content="#0d7377" />
 
   <link rel="canonical" href="https://florianloyns.com/validation-training/">
-  <meta name="description" content="Validation im Pflegealltag. Kurze Szenarien, einfache Formulierungen, Handlungsanweisungen, sofortige Auswertung – lokal im Browser.">
+  <meta name="description" content="Validation üben: 12 Situationen mit Menschen mit Demenz, kurze Sätze, sofortige Rückmeldung. Nach Naomi Feil und der Integrativen Validation, für die Pflegeausbildung.">
   <meta property="og:title" content="Validation-Training (Pflegeausbildung)">
-  <meta property="og:description" content="Üben, wie man bei Menschen mit Demenz sicher reagiert – 12 Szenarien mit sofortiger Rückmeldung.">
+  <meta property="og:description" content="Validation üben: 12 Situationen mit Menschen mit Demenz, kurze Sätze, sofortige Rückmeldung. Nach Naomi Feil und der Integrativen Validation, für die Pflegeausbildung.">
   <meta property="og:url" content="https://florianloyns.com/validation-training/">
   <meta property="og:image" content="https://florianloyns.com/validation-training/og-image-2.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="robots" content="index,follow">
 
-  <title>Validation-Training – sicher reagieren im Pflegealltag</title>
+  <title>Validation-Training: Umgang mit Menschen mit Demenz üben</title>
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -155,8 +155,8 @@ h1, h2, h3 { color: var(--ink); }
 .dodont { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
 @media (max-width: 520px) { .dodont { grid-template-columns: 1fr; } }
 .dd-box { border-radius: 12px; padding: 12px 14px; border: 1px solid var(--border); }
-.dd-box.yes { background: var(--ok-soft); border-color: color-mix(in srgb, var(--ok) 30%, transparent); }
-.dd-box.no  { background: var(--err-soft); border-color: color-mix(in srgb, var(--err) 30%, transparent); }
+/* neutral: Grün und Rot bleiben der Rückmeldung nach einer Antwort vorbehalten */
+.dd-box.yes, .dd-box.no { background: var(--bg2); border-color: var(--border); }
 .dd-box h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
 .dd-box.yes h3 .ic { color: var(--ok); }
 .dd-box.no h3 .ic { color: var(--err); }
