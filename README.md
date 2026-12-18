@@ -3,13 +3,13 @@
 **Sicher reagieren bei Menschen mit Demenz — Sprache und Handlung parallel trainieren**
 
 [![Code: MIT](https://img.shields.io/badge/Code-MIT-green.svg)](LICENSE) [![Inhalte: CC BY-SA 4.0](https://img.shields.io/badge/Inhalte-CC%20BY--SA%204.0-blue.svg)](LICENSE-CONTENT.md)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-blue)](https://florianloyns.github.io/validation-training/index.html)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-blue)](https://florianloyns.com/validation-training/index.html)
 ![Keine Abhängigkeiten](https://img.shields.io/badge/Abh%C3%A4ngigkeiten-keine-brightgreen)
 ![Ansatz](https://img.shields.io/badge/Ansatz-Feil%20%C2%B7%20Richard%20(IVA)-teal)
 
 Dieses Repository enthält einen interaktiven Selbsttest für Auszubildende in der dreijährigen generalistischen Pflegeausbildung zum Umgang mit Menschen mit Demenz. Der Test trainiert kurze, alltagstaugliche Formulierungen – plus eine passende nonverbale Handlung, damit der Transfer in die Praxis gelingt.
 
-**[Hier klicken, um den Validation-Selbsttest direkt online auszuprobieren!](https://FlorianLoyns.github.io/validation-training/)**
+**[Hier klicken, um den Validation-Selbsttest direkt online auszuprobieren!](https://florianloyns.com/validation-training/)**
 
 ## Beschreibung
 
@@ -45,7 +45,7 @@ Der Test ist bewusst als **Übungsimpuls** konzipiert, nicht als Prüfungsinstru
 
 ## Verwendung
 
-1. Öffne die Webseite über den [Link oben](https://FlorianLoyns.github.io/validation-training/).
+1. Öffne die Webseite über den [Link oben](https://florianloyns.com/validation-training/).
 2. Lies auf der Startseite „So geht Validation" und wähle „Training starten" oder „Kurze Runde".
 3. Lies die Situation und wähle die Antwort, die du in dem Moment am ehesten sagen würdest.
 4. Tippe auf „Antwort prüfen" – du bekommst Bewertung, Merksatz und Handlungshinweis.
