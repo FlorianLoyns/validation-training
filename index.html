@@ -254,7 +254,7 @@ html.dark .opt.is-selected .opt-dot::after { background: var(--teal-ink); }
 .opt.is-ok .opt-dot::after { background: var(--ok) !important; }
 .opt.is-meh .opt-dot::after { background: var(--warn) !important; }
 .opt.is-bad .opt-dot::after { background: var(--err) !important; }
-.opt.is-dim { opacity: .55; }
+.opt.is-dim { opacity: .78; }
 
 /* Rückmeldung */
 .feedback { display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 12px; }
@@ -364,7 +364,20 @@ html.dark .opt.is-selected .opt-dot::after { background: var(--teal-ink); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
-  </style>
+  
+/* Start: Knöpfe auf dem Handy immer erreichbar (erste Aktion ohne Scrollen) */
+@media (max-width: 640px) {
+  .start-actions {
+    position: sticky; bottom: 0; z-index: 5;
+    margin: 0 -16px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    display: flex; flex-direction: row; gap: 8px;
+  }
+  .start-actions .start-btn { flex: 1; margin: 0; min-width: 0; padding-left: 8px; padding-right: 8px; }
+}
+</style>
 </head>
 <body>
 <div class="app">
