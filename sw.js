@@ -1,4 +1,4 @@
-const CACHE_NAME = 'validation-training-v9';
+const CACHE_NAME = 'validation-training-v10';
 const ASSETS = [
   './',
   './index.html',
